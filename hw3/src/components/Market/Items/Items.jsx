@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import Basket from '../../Basket/Basket';
 import Item from '../Item/Item';
 import './style.css'
 import mirror from "../../../assets/1.webp"
@@ -6,8 +8,6 @@ import clean from "../../../assets/3.webp"
 import cookie from "../../../assets/4.webp"
 import shampoo from "../../../assets/5.webp"
 import minecraft from "../../../assets/6.webp"
-import cart from '../../../assets/shopping-cart-svgrepo-com.svg'
-import { createElement } from 'react';
 
 const Items = () => {
    const list = [
@@ -48,21 +48,23 @@ const Items = () => {
             id:5,
         },
     ];
-    const addCart = () => {
-        
-    }
+    const [cartItems, setCartItems] = useState([]);
+
+    const addCart = (item) => {
+        setCartItems((prevItems) => [...prevItems, item]);
+    };
   return (
     <>
         <h2>Товары</h2>
     <div className='items'>
     {
         list.map((item) => {
-            return <Item props={item} key={item.id}/>
+            return <Item props={item} key={item.id} onAdd={addCart} />
         })
     }
     
     </div>
-        <a href="../../Basket/Basket.jsx" className='basket'><img src={cart} alt="cart" /></a>
+        <Basket items={cartItems} />
     </>
   );
 };
